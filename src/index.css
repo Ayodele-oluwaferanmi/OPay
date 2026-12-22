@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-opay-deep: #013c34;
+  --color-opay-canvas: #025b4f;
+  --color-opay-glow: #09907d;
+  --color-opay-accent: #00b875;
+  --color-opay-mint: #5de8b5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: #013c34;
+    color: #ffffff;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth glass surfaces matching the OPay showcase */
+.opay-glass-pill {
+  background: rgba(2, 34, 29, 0.56);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 20, 17, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.opay-glass-button {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 24px rgba(0, 20, 17, 0.2);
+}
+
+.opay-glass-button:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.opay-white-button {
+  background: #ffffff;
+  color: #063d35;
+  box-shadow: 0 10px 28px rgba(0, 22, 18, 0.26), inset 0 -1px 0 rgba(6, 61, 53, 0.08);
+}
+
+.opay-white-button:hover {
+  background: #f2fbf7;
+  transform: translateY(-1px);
+}
+
+/* Frosted glass card shader */
+.verve-glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(248, 252, 251, 0.88) 0%,
+    rgba(232, 243, 240, 0.72) 48%,
+    rgba(220, 236, 234, 0.82) 100%
+  );
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 24px 55px rgba(0, 26, 22, 0.45),
+    0 6px 18px rgba(0, 200, 140, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 10px rgba(72, 61, 139, 0.22);
+}
+
+/* Animations */
+@keyframes opay-float-card {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.9deg);
+  }
+}
+
+@keyframes opay-pendulum-slow {
+  0%, 100% {
+    transform: rotate(-3.2deg);
+  }
+  50% {
+    transform: rotate(3.4deg);
+  }
+}
+
+@keyframes opay-pendulum-mid {
+  0%, 100% {
+    transform: rotate(4deg);
+  }
+  50% {
+    transform: rotate(-3.2deg);
+  }
+}
+
+@keyframes opay-pendulum-right {
+  0%, 100% {
+    transform: rotate(-4.2deg);
+  }
+  50% {
+    transform: rotate(2.8deg);
+  }
+}
+
+@keyframes opay-coin-orbit-a {
+  0%, 100% {
+    transform: translateY(0px) rotateY(0deg) rotateZ(-6deg);
+  }
+  50% {
+    transform: translateY(-14px) rotateY(22deg) rotateZ(4deg);
+  }
+}
+
+@keyframes opay-coin-orbit-b {
+  0%, 100% {
+    transform: translateY(-6px) rotateY(15deg) rotateZ(8deg);
+  }
+  50% {
+    transform: translateY(8px) rotateY(-18deg) rotateZ(-4deg);
+  }
+}
+
+@keyframes opay-coin-spin {
+  0% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(18deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+@keyframes opay-drop-fall {
+  0% {
+    transform: translate3d(0, -18vh, 0) rotate(var(--rot-start, -22deg)) scale(0.92);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 20px), var(--drop-end, 58vh), 0) rotate(var(--rot-end, 38deg)) scale(0.96);
+    opacity: 0;
+  }
+}
+
+@keyframes opay-sheen {
+  0%, 100% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%, 55% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes opay-modal-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-float-card {
+  animation: opay-float-card 5.4s ease-in-out infinite;
+}
+
+.animate-pendulum-left-outer {
+  transform-origin: top center;
+  animation: opay-pendulum-slow 6.4s ease-in-out infinite;
+}
+
+.animate-pendulum-left-inner {
+  transform-origin: top center;
+  animation: opay-pendulum-mid 5.2s ease-in-out infinite;
+}
+
+.animate-pendulum-right {
+  transform-origin: top center;
+  animation: opay-pendulum-right 5.9s ease-in-out infinite;
+}
+
+.animate-coin-orbit-a {
+  animation: opay-coin-orbit-a 4.4s ease-in-out infinite;
+}
+
+.animate-coin-orbit-b {
+  animation: opay-coin-orbit-b 5.1s ease-in-out infinite;
+}
+
+.animate-sheen {
+  animation: opay-sheen 7s ease-in-out infinite;
+}
+
+.animate-modal-in {
+  animation: opay-modal-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-card,
+  .animate-pendulum-left-outer,
+  .animate-pendulum-left-inner,
+  .animate-pendulum-right,
+  .animate-coin-orbit-a,
+  .animate-coin-orbit-b,
+  .animate-sheen {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

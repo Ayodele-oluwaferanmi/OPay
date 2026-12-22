@@ -1,0 +1,6 @@
+{
+  "name": "Opay",
+  "description": "One account that takes the shape of your life: a glass card to spend, coins to save, and it all flows together.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
